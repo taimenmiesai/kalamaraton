@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalamaraton – tulospalvelu ja tilastot</title>
+<meta name="description" content="Kalamaratonin tulokset 2001–2026: joukkueet, lajimäärät, 10 lajin saantiajat ja ässälajit helposti suodatettavassa muodossa.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Lajikalastuksen 24 tunnin kisa</p>
+    <h1>Kalamaraton <span>tilastot</span></h1>
+    <p class="lede">Kaikki tulokset vuosilta 2001–2026 Helsingistä sekä Kotkan, Turun ja Joensuun kisoista. Valitse joukkue ja suodata dataa haluamallasi tavalla.</p>
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+</header>
+
+<div class="filters" id="filters">
+  <div class="wrap filter-grid">
+    <label class="f f-team">
+      <span>Joukkue</span>
+      <div class="team-input">
+        <input id="team" list="teamList" placeholder="Kirjoita tai valitse joukkue…" autocomplete="off">
+        <button id="teamClear" class="ghost" type="button" title="Tyhjennä joukkue" aria-label="Tyhjennä joukkue">×</button>
+      </div>
+      <datalist id="teamList"></datalist>
+    </label>
+    <label class="f">
+      <span>Vertaa joukkueeseen</span>
+      <input id="compare" list="teamList" placeholder="Valinnainen" autocomplete="off">
+    </label>
+    <label class="f">
+      <span>Kisapaikka</span>
+      <select id="city"></select>
+    </label>
+    <label class="f f-small">
+      <span>Vuodesta</span>
+      <select id="yearFrom"></select>
+    </label>
+    <label class="f f-small">
+      <span>Vuoteen</span>
+      <select id="yearTo"></select>
+    </label>
+    <label class="f">
+      <span>Lajimäärä</span>
+      <select id="speciesGroup">
+        <option value="all">Kaikki</option>
+        <option value="0-19">alle 20 lajia</option>
+        <option value="20-23">20–23 lajia</option>
+        <option value="24-26">24–26 lajia</option>
+        <option value="27-29">27–29 lajia</option>
+        <option value="30-99">30+ lajia</option>
+      </select>
+    </label>
+    <label class="f">
+      <span>Sijoitus</span>
+      <select id="rankLimit">
+        <option value="999">Kaikki sijat</option>
+        <option value="1">Voittajat</option>
+        <option value="3">Top 3</option>
+        <option value="5">Top 5</option>
+        <option value="10">Top 10</option>
+      </select>
+    </label>
+    <label class="f-check">
+      <input type="checkbox" id="onlyAces"> <span>Vain ässän saaneet</span>
+    </label>
+    <button id="reset" class="ghost reset" type="button">Nollaa suodattimet</button>
+  </div>
+  <nav class="wrap tabs" aria-label="Osiot">
+    <a href="#joukkue">Joukkue</a>
+    <a href="#tulokset">Tulokset</a>
+    <a href="#aika">10 lajin aika</a>
+    <a href="#assat">Ässälajit</a>
+    <a href="#tilastot">Kaikkien aikojen</a>
+    <a href="#lajit">Lajit</a>
+    <a href="#vuodet">Vuodet</a>
+  </nav>
+</div>
+
+<main class="wrap">
+  <section id="joukkue" class="panel">
+    <div class="panel-head">
+      <h2>Joukkueprofiili</h2>
+      <p class="hint" id="teamHint">Valitse joukkue yläpalkista, niin näet sen koko kisahistorian.</p>
+    </div>
+    <div id="teamProfile"></div>
+  </section>
+
+  <section id="tulokset" class="panel">
+    <div class="panel-head">
+      <h2>Tulokset</h2>
+      <div class="inline-controls">
+        <input id="tableSearch" type="search" placeholder="Hae joukkuetta taulukosta…">
+        <label class="f-check"><input type="checkbox" id="onlyTeamRows"> <span>Vain valitut joukkueet</span></label>
+        <button id="csv" class="ghost" type="button">Lataa CSV</button>
+      </div>
+    </div>
+    <p class="hint" id="resultCount"></p>
+    <div class="table-wrap"><table id="resultsTable" class="data"></table></div>
+    <div class="pager" id="pager"></div>
+  </section>
+
+  <section id="aika" class="panel">
+    <div class="panel-head">
+      <h2>10 lajin saantiaika</h2>
+      <p class="hint">Aika, jolloin joukkue sai kymmenennen lajinsa. Kisa alkaa klo 12, joten kellonaika kertoo suoraan, kuinka nopeasti kymmenen lajia tuli täyteen. Aamuyön ajat lasketaan seuraavalle päivälle.</p>
+    </div>
+    <div class="kpis" id="timeKpis"></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Nopeimmat ajat</h3>
+        <div class="table-wrap short"><table class="data" id="fastestTable"></table></div>
+      </div>
+      <div class="card">
+        <h3>Aikojen jakauma</h3>
+        <div id="timeHist" class="chart"></div>
+        <p class="hint small">Pylväs = 30 minuutin jakso (kellonaika, kisa alkaa klo 12). Valitun joukkueen ajat näkyvät korostettuina.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Vuoden nopein ja mediaaniaika</h3>
+      <div id="timeTrend" class="chart"></div>
+    </div>
+    <div class="card">
+      <h3>Joukkueiden keskimääräiset ajat <span class="muted">(vähintään 3 merkittyä aikaa)</span></h3>
+      <div class="table-wrap short"><table class="data" id="teamTimeTable"></table></div>
+    </div>
+  </section>
+
+  <section id="assat" class="panel">
+    <div class="panel-head">
+      <h2>Ässälajit</h2>
+      <p class="hint">Ässä on laji, jonka vain yksi joukkue sai kisassa. Helsingissä ässiä on laskettu vuodesta 2015 alkaen.</p>
+    </div>
+    <div class="kpis" id="aceKpis"></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Ässät vuosittain</h3>
+        <div id="acesByYear" class="ace-years"></div>
+      </div>
+      <div class="card">
+        <h3>Eniten ässiä saaneet joukkueet</h3>
+        <div class="table-wrap short"><table class="data" id="aceTeams"></table></div>
+        <h3 class="mt">Yleisimmät ässälajit</h3>
+        <div class="table-wrap short"><table class="data" id="aceSpecies"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tilastot" class="panel">
+    <div class="panel-head">
+      <h2>Kaikkien aikojen joukkuetilastot</h2>
+      <p class="hint">Laskettu valituilla suodattimilla. Klikkaa sarakeotsikkoa järjestääksesi ja joukkueen nimeä avataksesi profiilin.</p>
+    </div>
+    <div class="inline-controls">
+      <label class="f-inline">Vähintään <select id="minStarts"><option>1</option><option selected>3</option><option>5</option><option>10</option></select> osallistumista</label>
+    </div>
+    <div class="table-wrap tall"><table class="data" id="leaderTable"></table></div>
+  </section>
+
+  <section id="lajit" class="panel">
+    <div class="panel-head">
+      <h2>Lajit</h2>
+      <p class="hint">Kuinka moni joukkue sai kunkin lajin vuosittain. Tumma ruutu = laji oli yleinen, vaalea = harvinainen.</p>
+    </div>
+    <div class="inline-controls">
+      <label class="f-inline">Kisapaikka <select id="speciesCity"></select></label>
+      <label class="f-inline">Järjestys <select id="speciesSort"><option value="total">Yleisin ensin</option><option value="rare">Harvinaisin ensin</option><option value="name">Aakkosjärjestys</option></select></label>
+      <input id="speciesSearch" type="search" placeholder="Hae lajia…">
+    </div>
+    <div class="table-wrap heat-wrap"><table class="heat" id="speciesHeat"></table></div>
+    <div class="card" id="speciesDetail"></div>
+  </section>
+
+  <section id="vuodet" class="panel">
+    <div class="panel-head">
+      <h2>Vuodet</h2>
+      <p class="hint">Osallistujamäärät ja voittajien lajimäärät vuosittain.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3>Joukkueita kisassa</h3><div id="teamsTrend" class="chart"></div></div>
+      <div class="card"><h3>Voittajan lajimäärä ja keskiarvo</h3><div id="speciesTrend" class="chart"></div></div>
+    </div>
+    <div class="table-wrap"><table class="data" id="yearTable"></table></div>
+  </section>
+
+  <footer class="foot">
+    <p>Lähde: Kalamaraton tulosdata (Google Sheets). Kalamaratonia ei järjestetty vuosina 2020 ja 2021 koronaviruspandemian takia. Saman joukkueen kirjoitusasun vaihtelut (isot/pienet kirjaimet, väliviivat) on yhdistetty.</p>
+  </footer>
+</main>
+
+<div id="tooltip" class="tooltip" role="tooltip"></div>
+<script src="app.js"></script>
+</body>
+</html>
