@@ -164,6 +164,10 @@ def merge_css(c):
     return "".join(out)
 
 _c = merge_css(_c)
+# poista muuttujat, joita mikään ei enää käytä
+for _v in set(re.findall(r"(--[\w-]+):", _c)):
+    if f"var({_v})" not in _c and f"var({_v})" not in js:
+        _c = re.sub(re.escape(_v) + r":[^;}]*;?", "", _c)
 style = "<style>" + _c + "</style>"
 
 # ---------- HTML body ----------
