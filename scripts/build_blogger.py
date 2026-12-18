@@ -87,7 +87,7 @@ CLEAN = """#kmr{font-family:inherit;font-size:15px;background:none;padding:0;bor
 #kmr .tabs{gap:6px 18px;flex-wrap:wrap;padding:12px 0 8px;overflow:visible}
 #kmr .tabs a{padding:4px 0;border-radius:0;font-size:13px;border-bottom:2px solid transparent}
 #kmr .tabs a:hover,#kmr .tabs a.active{background:none;color:var(--accent);border-bottom-color:var(--accent)}
-#kmr .kmr-main{padding-top:6px}
+#kmr .kmr-main{padding-top:6px;padding-bottom:0}
 #kmr .panel{background:none;box-shadow:none;border-radius:0;padding:30px 0;margin:0;border-bottom:1px solid var(--line)}
 #kmr .panel-head{margin-bottom:14px}
 #kmr .panel-head h2{font-size:21px}
@@ -120,6 +120,50 @@ CLEAN = """#kmr{font-family:inherit;font-size:15px;background:none;padding:0;bor
 
 _c = scoped + "\n" + reset + "\n" + CLEAN
 _c = re.sub(r"\s*([{};,>])\s*", r"\1", _c); _c = re.sub(r":\s+", ":", _c); _c = _c.replace(";}", "}")
+
+def merge_css(c):
+    """Yhdistää saman valitsimen säännöt (myöhempi voittaa), jotta ylikirjoitetut koristetyylit
+    eivät jää koodiin. Jokainen valitsin tulostetaan ensimmäisen esiintymänsä kohdalle."""
+    rules, order = {}, []
+    def walk(text, media):
+        i = 0
+        while True:
+            j = text.find("{", i)
+            if j < 0:
+                return
+            head = text[i:j].strip()
+            if head.startswith("@media"):
+                d, k = 1, j + 1
+                while d:
+                    d += {"{": 1, "}": -1}.get(text[k], 0); k += 1
+                walk(text[j + 1:k - 1], head); i = k; continue
+            k = text.find("}", j)
+            decls = [x for x in text[j + 1:k].split(";") if x.strip()]
+            for sel in head.split(","):
+                key = (media, sel.strip())
+                d = rules.setdefault(key, {})
+                for x in decls:
+                    prop, _, val = x.partition(":")
+                    d.pop(prop.strip(), None); d[prop.strip()] = val.strip()
+                if key not in order: order.append(key)
+            i = k + 1
+    walk(c, None)
+    # ryhmittele peräkkäiset saman median säännöt
+    out, cur_media, buf = [], None, []
+    def flush():
+        if buf:
+            body = "".join(buf)
+            out.append(f"{cur_media}{{{body}}}" if cur_media else body)
+    for key in order:
+        media, sel = key
+        if media != cur_media:
+            flush(); buf.clear(); cur_media = media
+        decl = ";".join(f"{k}:{v}" for k, v in rules[key].items())
+        buf.append(f"{sel}{{{decl}}}")
+    flush()
+    return "".join(out)
+
+_c = merge_css(_c)
 style = "<style>" + _c + "</style>"
 
 # ---------- HTML body ----------
