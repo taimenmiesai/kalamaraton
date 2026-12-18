@@ -1,0 +1,201 @@
+<!-- Kalamaraton-tilastot (lähde: github.com/taimenmiesai/kalamaraton). Toiminnallisuus ja data ladataan GitHub Pagesista. Muokkaa vain HTML-näkymässä. -->
+<style>#kmr{--bg:#f4f6f5;--paper:#ffffff;--ink:#14211f;--ink-2:#4a5a57;--muted:#7d8b88;--line:#dfe5e3;--accent:#0d6e6e;--accent-2:#e07a2f;--accent-soft:#e3f0ef;--hl:#fff4e8;--deep:#0b2b2e;--radius:14px;--shadow:0 1px 2px rgba(10,30,30,.05),0 6px 20px rgba(10,30,30,.05);font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);font-feature-settings:"tnum" 1}#kmr *{box-sizing:border-box}#kmr{margin:0;line-height:1.5}#kmr .wrap{max-width:1240px;margin:0 auto;padding:0 20px}#kmr a{color:var(--accent)}#kmr .hero{background:radial-gradient(1200px 400px at 85% -10%,#1a6b6b 0%,transparent 60%),linear-gradient(160deg,#0b2b2e 0%,#10393c 55%,#0d4a4a 100%);color:#eaf4f2;padding:44px 0 32px}#kmr .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:#9cd3cb;margin:0 0 6px;font-weight:600}#kmr .hero .kmr-h1{font-size:clamp(32px,5vw,52px);margin:0;letter-spacing:-.02em;line-height:1.05}#kmr .hero .kmr-h1 span{color:#f3a76a;font-weight:500}#kmr .lede{max-width:720px;color:#c6dedb;font-size:17px;margin:12px 0 22px}#kmr .hero-stats{display:flex;flex-wrap:wrap;gap:12px}#kmr .hero-stats div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 16px;min-width:120px}#kmr .hero-stats b{display:block;font-size:24px;color:#fff}#kmr .hero-stats span{font-size:13px;color:#a9cbc6}#kmr .filters{position:static;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.04)}#kmr .filter-grid{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;padding-top:12px;padding-bottom:8px}#kmr .f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--ink-2);font-weight:600;min-width:140px}#kmr .f-team{flex:1 1 260px}#kmr .f-small{min-width:90px}#kmr .f-check,#kmr .f-inline{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);font-weight:500}#kmr .f-check{padding-bottom:8px}#kmr input,#kmr select,#kmr button{font:inherit;font-size:14px}#kmr input[type=search],#kmr input:not([type]),#kmr select{border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:#fff;color:var(--ink);min-height:36px}#kmr input:focus,#kmr select:focus,#kmr button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}#kmr .team-input{display:flex;gap:4px}#kmr .team-input input{flex:1;font-weight:600}#kmr button.ghost{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;cursor:pointer;color:var(--ink-2);min-height:36px}#kmr button.ghost:hover{border-color:var(--accent);color:var(--accent)}#kmr .reset{margin-left:auto}#kmr .tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}#kmr .tabs a{text-decoration:none;color:var(--ink-2);font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;white-space:nowrap}#kmr .tabs a:hover,#kmr .tabs a.active{background:var(--accent-soft);color:var(--accent)}#kmr .kmr-main{padding-top:24px;padding-bottom:40px}#kmr .panel{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:22px;scroll-margin-top:150px}#kmr .panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:10px}#kmr .panel-head h2{margin:0;font-size:24px;letter-spacing:-.01em}#kmr .panel-head .hint{flex-basis:100%}#kmr h3{font-size:15px;margin:0 0 10px}#kmr h3.mt{margin-top:20px}#kmr .hint{color:var(--ink-2);font-size:14px;margin:0 0 10px;max-width:860px}#kmr .hint.small{font-size:12px;margin-top:6px}#kmr .muted{color:var(--muted);font-weight:400}#kmr .inline-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}#kmr .card{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px;min-width:0}#kmr .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 16px}@media (max-width:520px){#kmr .grid-2{grid-template-columns:1fr}#kmr .panel{padding:16px}}#kmr .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 4px}#kmr .kpi{background:var(--bg);border-radius:12px;padding:12px 14px}#kmr .kpi b{display:block;font-size:24px;line-height:1.15;letter-spacing:-.01em}#kmr .kpi span{font-size:12px;color:var(--ink-2)}#kmr .kpi small{display:block;font-size:12px;color:var(--muted);margin-top:2px}#kmr .kpi.accent{background:var(--accent-soft)}#kmr .kpi.accent b{color:var(--accent)}#kmr .table-wrap{overflow:auto;border-radius:10px;border:1px solid var(--line)}#kmr .table-wrap.short{max-height:420px}#kmr .table-wrap.tall{max-height:640px}#kmr table.data td.num{white-space:nowrap}#kmr table.data{width:100%;border-collapse:collapse;font-size:14px}#kmr table.data th{position:sticky;top:0;background:#f7f9f8;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2);padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none;z-index:1}#kmr table.data th.nosort{cursor:default}#kmr table.data th .arr{color:var(--accent);margin-left:3px}#kmr table.data td{padding:7px 10px;border-bottom:1px solid #eef2f1;vertical-align:top}#kmr table.data tr:last-child td{border-bottom:0}#kmr table.data td.num,#kmr table.data th.num{text-align:right}#kmr table.data tr.hl td{background:var(--hl)}#kmr table.data tr.hl2 td{background:#eaf1ff}#kmr table.data tr:hover td{background:#f5f8f7}#kmr .teamlink{color:var(--ink);text-decoration:none;font-weight:600;cursor:pointer;border-bottom:1px dotted var(--muted)}#kmr .teamlink:hover{color:var(--accent);border-color:var(--accent)}#kmr .pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin:1px 3px 1px 0;font-weight:600;white-space:nowrap}#kmr .pill.ace{background:#fdebdc;color:#a24d12}#kmr .pill.city{background:#eef0f6;color:#46506a}#kmr .rank1{font-weight:700;color:#a77b00}#kmr .bar{position:relative;height:8px;background:#edf1f0;border-radius:4px;min-width:60px;margin-top:6px}#kmr .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:4px}#kmr .pager{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:13px;color:var(--ink-2)}#kmr .chart{width:100%;min-height:220px}#kmr .chart svg{width:100%;height:auto;display:block;overflow:visible}#kmr .chart .axis text{font-size:11px;fill:var(--muted)}#kmr .chart .grid line{stroke:#edf1f0}#kmr .chart .lbl{font-size:11px;fill:var(--ink-2)}#kmr .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink-2);margin-top:6px}#kmr .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}#kmr .tooltip{position:fixed;pointer-events:none;background:var(--deep);color:#fff;font-size:12px;padding:6px 9px;border-radius:7px;opacity:0;transition:opacity .1s;z-index:50;max-width:260px;line-height:1.4}#kmr .profile-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:4px 0 8px}#kmr .profile-title h3{font-size:22px;margin:0}#kmr .empty{padding:26px;text-align:center;color:var(--ink-2);background:var(--bg);border-radius:12px}#kmr .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#kmr .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;color:var(--ink)}#kmr .chip:hover{border-color:var(--accent);color:var(--accent)}#kmr .ace-years{display:flex;flex-direction:column;gap:8px;max-height:640px;overflow:auto}#kmr .ace-year{display:grid;grid-template-columns:92px 1fr;gap:10px;border-bottom:1px solid #eef2f1;padding-bottom:8px}#kmr .ace-year b{font-size:15px}#kmr .ace-year .city-tag{display:block;font-size:11px;color:var(--muted)}#kmr .ace-item{display:inline-flex;gap:4px;align-items:baseline;margin:2px 10px 2px 0;font-size:14px}#kmr .ace-item .who{color:var(--ink-2);font-size:13px}#kmr .ace-year.mine{background:var(--hl);border-radius:8px;padding:6px}#kmr .heat-wrap{max-height:620px}#kmr table.heat{border-collapse:separate;border-spacing:2px;font-size:12px}#kmr table.heat th{position:sticky;top:0;background:#fff;font-weight:600;color:var(--ink-2);padding:4px;z-index:1}#kmr table.heat th.sp{position:sticky;left:0;z-index:2;text-align:left;background:#fff;padding-right:10px;white-space:nowrap;cursor:pointer}#kmr table.heat th.sp:hover{color:var(--accent)}#kmr table.heat td{width:30px;min-width:30px;height:22px;text-align:center;border-radius:4px;font-size:11px}#kmr table.heat td.tot{width:auto;padding:0 6px;font-weight:600;color:var(--ink);background:transparent}#kmr .foot{color:var(--muted);font-size:13px;padding:10px 4px}@media (max-width:700px){#kmr .filters{position:static}#kmr .tabs{position:static}#kmr .panel{scroll-margin-top:10px}#kmr .f{min-width:120px;flex:1 1 140px}#kmr .hero-stats div{min-width:0;flex:1 1 140px}}#kmr{line-height:1.5;text-align:left;margin:0 0 20px;padding:12px;border-radius:16px}#kmr h2,#kmr h3,#kmr p,#kmr .kmr-h1{font-family:inherit;text-transform:none;font-style:normal;color:inherit;border:0;padding:0;background:none}#kmr h2{color:var(--ink)}#kmr h2::before,#kmr h2::after,#kmr h3::before,#kmr h3::after{content:none;display:none}#kmr table{margin:0;border:0;width:auto}#kmr td,#kmr th{border:0;background:none;color:inherit}#kmr label{margin:0;font-family:inherit}#kmr input,#kmr select,#kmr button{text-transform:none;letter-spacing:normal;box-shadow:none}#kmr .wrap{max-width:none;padding:0}#kmr .hero{border-radius:14px;padding:32px 24px 26px}#kmr .filters{border-radius:0 0 12px 12px;padding:0 14px}#kmr .kmr-main{padding-top:18px}#kmr .kmr-h1{font-size:clamp(30px,5vw,46px);font-weight:700;margin:0;letter-spacing:-.02em;line-height:1.05;color:#fff}#kmr .kmr-intro{margin:0 0 18px}#kmr .kmr-intro p{margin:0 0 10px;font-size:16px}#kmr .kmr-static{margin-top:8px}#kmr .kmr-static table.data th{cursor:default}#kmr .kmr-wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:0 16px}@media (max-width:520px){#kmr .kmr-wgrid{grid-template-columns:1fr}}#kmr{font-family:inherit;font-size:15px;background:none;padding:0;border-radius:0;--line:#e3e6e4}#kmr .hero{background:none;color:var(--ink);padding:0 0 22px;border-radius:0;border-bottom:1px solid var(--line)}#kmr .eyebrow{color:var(--muted);letter-spacing:.08em;font-size:12px}#kmr .kmr-h1,#kmr .hero .kmr-h1{font-size:30px;color:var(--ink);font-weight:700;letter-spacing:0}#kmr .hero .kmr-h1 span{color:inherit;font-weight:700}#kmr .lede{color:var(--ink-2);font-size:15px;margin:10px 0 18px}#kmr .hero-stats{gap:14px 0}#kmr .hero-stats div{background:none;border:0;border-left:2px solid var(--line);border-radius:0;padding:2px 18px 2px 12px;min-width:0}#kmr .hero-stats b{color:var(--ink);font-size:20px}#kmr .hero-stats span{color:var(--ink-2);font-size:12px}#kmr .filters{background:none;backdrop-filter:none;box-shadow:none;border-radius:0;border-bottom:1px solid var(--line);padding:18px 0 6px}#kmr .filter-grid{gap:16px 22px;padding:0 0 10px}#kmr .f{gap:6px;font-size:12px}#kmr .f-check{padding-bottom:10px}#kmr input,#kmr select,#kmr button{font-size:13px}#kmr input[type=search],#kmr input:not([type]),#kmr select,#kmr button.ghost{border-radius:3px;border-color:#cfd5d2}#kmr .tabs{gap:6px 18px;flex-wrap:wrap;padding:12px 0 8px;overflow:visible}#kmr .tabs a{padding:4px 0;border-radius:0;font-size:13px;border-bottom:2px solid transparent}#kmr .tabs a:hover,#kmr .tabs a.active{background:none;color:var(--accent);border-bottom-color:var(--accent)}#kmr .kmr-main{padding-top:6px}#kmr .panel{background:none;box-shadow:none;border-radius:0;padding:30px 0;margin:0;border-bottom:1px solid var(--line)}#kmr .panel-head{margin-bottom:14px}#kmr .panel-head h2{font-size:21px}#kmr h3{font-size:14px;margin:0 0 12px}#kmr .hint{font-size:13px}#kmr .inline-controls{gap:14px 18px;margin-bottom:14px}#kmr .grid-2{display:block}#kmr .card{border:0;border-radius:0;padding:0;margin-top:28px}#kmr .kpis{gap:14px;margin:10px 0 6px}#kmr .kpi{background:none;border-radius:0;border-left:3px solid var(--line);padding:4px 12px}#kmr .kpi.accent{background:none;border-left-color:var(--accent)}#kmr .kpi b{font-size:20px}#kmr .table-wrap{border-radius:0}#kmr table.data{font-size:13px}#kmr table.data th{font-size:11px;background:#f5f6f5}#kmr table.data td{padding:8px 10px}#kmr .pill{background:none;padding:0;border-radius:0;margin:0 10px 0 0;font-size:12px}#kmr .pill.ace{background:none;color:#a24d12}#kmr .pill.city{background:none;color:var(--ink-2)}#kmr .chip{border-radius:3px}#kmr .ace-year.mine{border-radius:0}#kmr .ace-years{gap:10px}#kmr .empty{border-radius:0}#kmr .tooltip{border-radius:3px}#kmr .bar,#kmr .bar i{border-radius:0}#kmr .kmr-intro p{font-size:15px}#kmr .kmr-static{margin-top:0}#kmr .foot{padding:18px 0}#kmr .ace-item{gap:6px;margin:2px 18px 2px 0}</style>
+<div id="kmr">
+<div class="kmr-intro">
+<p><strong>Kalamaraton</strong> on 24 tunnin lajikalastuskilpailu, jossa joukkueet yrittävät saada vuorokauden aikana mahdollisimman monta eri kalalajia. Tälle sivulle on koottu kisan kaikki tulokset vuosilta 2001–2026: Helsingin 24 kisaa sekä Kotkan, Turun ja Joensuun osakilpailut. Mukana on yhteensä 1 408 tulosriviä ja 476 joukkuetta.</p>
+<p>Valitse joukkue, niin näet sen koko kisahistorian, sijoitukset, lajimäärät, 10 lajin saantiajat ja ässälajit. Voit myös verrata kahta joukkuetta ja suodattaa tuloksia kisapaikan, vuosien, lajimäärän ja sijoituksen mukaan. Kaikkien aikojen ennätys on 32 lajia (Skes Taimentiimi, Helsinki 2014), ja nopeimmin kymmenen lajia on saanut Species Fishing Team (Kotka 2019, 42 minuutissa).</p>
+</div>
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Lajikalastuksen 24 tunnin kisa</p>
+    <div class="kmr-h1">Kalamaraton <span>tilastot</span></div>
+    <p class="lede">Kaikki tulokset vuosilta 2001–2026 Helsingistä sekä Kotkan, Turun ja Joensuun kisoista. Valitse joukkue ja suodata dataa haluamallasi tavalla.</p>
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+</div>
+
+<div class="filters" id="filters">
+  <div class="wrap filter-grid">
+    <label class="f f-team">
+      <span>Joukkue</span>
+      <div class="team-input">
+        <input id="team" list="teamList" placeholder="Kirjoita tai valitse joukkue…" autocomplete="off">
+        <button id="teamClear" class="ghost" type="button" title="Tyhjennä joukkue" aria-label="Tyhjennä joukkue">×</button>
+      </div>
+      <datalist id="teamList"></datalist>
+    </label>
+    <label class="f">
+      <span>Vertaa joukkueeseen</span>
+      <input id="compare" list="teamList" placeholder="Valinnainen" autocomplete="off">
+    </label>
+    <label class="f">
+      <span>Kisapaikka</span>
+      <select id="city"></select>
+    </label>
+    <label class="f f-small">
+      <span>Vuodesta</span>
+      <select id="yearFrom"></select>
+    </label>
+    <label class="f f-small">
+      <span>Vuoteen</span>
+      <select id="yearTo"></select>
+    </label>
+    <label class="f">
+      <span>Lajimäärä</span>
+      <select id="speciesGroup">
+        <option value="all">Kaikki</option>
+        <option value="0-19">alle 20 lajia</option>
+        <option value="20-23">20–23 lajia</option>
+        <option value="24-26">24–26 lajia</option>
+        <option value="27-29">27–29 lajia</option>
+        <option value="30-99">30+ lajia</option>
+      </select>
+    </label>
+    <label class="f">
+      <span>Sijoitus</span>
+      <select id="rankLimit">
+        <option value="999">Kaikki sijat</option>
+        <option value="1">Voittajat</option>
+        <option value="3">Top 3</option>
+        <option value="5">Top 5</option>
+        <option value="10">Top 10</option>
+      </select>
+    </label>
+    <label class="f-check">
+      <input type="checkbox" id="onlyAces"> <span>Vain ässän saaneet</span>
+    </label>
+    <button id="reset" class="ghost reset" type="button">Nollaa suodattimet</button>
+  </div>
+  <nav class="wrap tabs" aria-label="Osiot">
+    <a href="#joukkue">Joukkue</a>
+    <a href="#tulokset">Tulokset</a>
+    <a href="#aika">10 lajin aika</a>
+    <a href="#assat">Ässälajit</a>
+    <a href="#tilastot">Kaikkien aikojen</a>
+    <a href="#lajit">Lajit</a>
+    <a href="#vuodet">Vuodet</a>
+  </nav>
+</div>
+
+<main class="wrap kmr-main">
+  <section id="joukkue" class="panel">
+    <div class="panel-head">
+      <h2>Joukkueprofiili</h2>
+      <p class="hint" id="teamHint">Valitse joukkue yläpalkista, niin näet sen koko kisahistorian.</p>
+    </div>
+    <div id="teamProfile"></div>
+  </section>
+
+  <section id="tulokset" class="panel">
+    <div class="panel-head">
+      <h2>Tulokset</h2>
+      <div class="inline-controls">
+        <input id="tableSearch" type="search" placeholder="Hae joukkuetta taulukosta…">
+        <label class="f-check"><input type="checkbox" id="onlyTeamRows"> <span>Vain valitut joukkueet</span></label>
+        <button id="csv" class="ghost" type="button">Lataa CSV</button>
+      </div>
+    </div>
+    <p class="hint" id="resultCount"></p>
+    <div class="table-wrap"><table id="resultsTable" class="data"></table></div>
+    <div class="pager" id="pager"></div>
+  </section>
+
+  <section id="aika" class="panel">
+    <div class="panel-head">
+      <h2>10 lajin saantiaika</h2>
+      <p class="hint">Aika, jolloin joukkue sai kymmenennen lajinsa. Kisa alkaa klo 12, joten kellonaika kertoo suoraan, kuinka nopeasti kymmenen lajia tuli täyteen. Aamuyön ajat lasketaan seuraavalle päivälle.</p>
+    </div>
+    <div class="kpis" id="timeKpis"></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Nopeimmat ajat</h3>
+        <div class="table-wrap short"><table class="data" id="fastestTable"></table></div>
+      </div>
+      <div class="card">
+        <h3>Aikojen jakauma</h3>
+        <div id="timeHist" class="chart"></div>
+        <p class="hint small">Pylväs = 30 minuutin jakso (kellonaika, kisa alkaa klo 12). Valitun joukkueen ajat näkyvät korostettuina.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Vuoden nopein ja mediaaniaika</h3>
+      <div id="timeTrend" class="chart"></div>
+    </div>
+    <div class="card">
+      <h3>Joukkueiden keskimääräiset ajat <span class="muted">(vähintään 3 merkittyä aikaa)</span></h3>
+      <div class="table-wrap short"><table class="data" id="teamTimeTable"></table></div>
+    </div>
+  </section>
+
+  <section id="assat" class="panel">
+    <div class="panel-head">
+      <h2>Ässälajit</h2>
+      <p class="hint">Ässä on laji, jonka vain yksi joukkue sai kisassa. Helsingissä ässiä on laskettu vuodesta 2015 alkaen.</p>
+    </div>
+    <div class="kpis" id="aceKpis"></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Ässät vuosittain</h3>
+        <div id="acesByYear" class="ace-years"></div>
+      </div>
+      <div class="card">
+        <h3>Eniten ässiä saaneet joukkueet</h3>
+        <div class="table-wrap short"><table class="data" id="aceTeams"></table></div>
+        <h3 class="mt">Yleisimmät ässälajit</h3>
+        <div class="table-wrap short"><table class="data" id="aceSpecies"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tilastot" class="panel">
+    <div class="panel-head">
+      <h2>Kaikkien aikojen joukkuetilastot</h2>
+      <p class="hint">Laskettu valituilla suodattimilla. Klikkaa sarakeotsikkoa järjestääksesi ja joukkueen nimeä avataksesi profiilin.</p>
+    </div>
+    <div class="inline-controls">
+      <label class="f-inline">Vähintään <select id="minStarts"><option>1</option><option selected>3</option><option>5</option><option>10</option></select> osallistumista</label>
+    </div>
+    <div class="table-wrap tall"><table class="data" id="leaderTable"></table></div>
+  </section>
+
+  <section id="lajit" class="panel">
+    <div class="panel-head">
+      <h2>Lajit</h2>
+      <p class="hint">Kuinka moni joukkue sai kunkin lajin vuosittain. Tumma ruutu = laji oli yleinen, vaalea = harvinainen.</p>
+    </div>
+    <div class="inline-controls">
+      <label class="f-inline">Kisapaikka <select id="speciesCity"></select></label>
+      <label class="f-inline">Järjestys <select id="speciesSort"><option value="total">Yleisin ensin</option><option value="rare">Harvinaisin ensin</option><option value="name">Aakkosjärjestys</option></select></label>
+      <input id="speciesSearch" type="search" placeholder="Hae lajia…">
+    </div>
+    <div class="table-wrap heat-wrap"><table class="heat" id="speciesHeat"></table></div>
+    <div class="card" id="speciesDetail"></div>
+  </section>
+
+  <section id="vuodet" class="panel">
+    <div class="panel-head">
+      <h2>Vuodet</h2>
+      <p class="hint">Osallistujamäärät ja voittajien lajimäärät vuosittain.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3>Joukkueita kisassa</h3><div id="teamsTrend" class="chart"></div></div>
+      <div class="card"><h3>Voittajan lajimäärä ja keskiarvo</h3><div id="speciesTrend" class="chart"></div></div>
+    </div>
+    <div class="table-wrap"><table class="data" id="yearTable"></table></div>
+  </section>
+
+<section class="panel kmr-static" id="voittajat">
+<div class="panel-head"><h2>Kalamaratonin voittajat vuosittain</h2>
+<p class="hint">Voittajajoukkue ja sen lajimäärä jokaisesta kisasta. Sarake ”10 lajia” on kellonaika, jolloin voittaja sai kymmenennen lajinsa (kisa alkaa klo 12).</p></div>
+<div class="kmr-wgrid"><div class="card"><h3>Helsinki</h3><div class="table-wrap"><table class="data"><thead><tr><th>Vuosi</th><th>Voittaja</th><th class="num">Lajeja</th><th class="num">10 lajia</th></tr></thead><tbody><tr><td>2026</td><td>Onkifirma</td><td class="num">29</td><td class="num">14:47</td></tr><tr><td>2025</td><td>Urpoerämies Productions</td><td class="num">30</td><td class="num">14:57</td></tr><tr><td>2024</td><td>Species Fishing Team</td><td class="num">30</td><td class="num">14:59</td></tr><tr><td>2023</td><td>Töt-törö</td><td class="num">28</td><td class="num">20:54</td></tr><tr><td>2022</td><td>Species Fishing Team</td><td class="num">29</td><td class="num">16:58</td></tr><tr><td>2019</td><td>Team Sormi Suussa</td><td class="num">28</td><td class="num">15:21</td></tr><tr><td>2018</td><td>Onks se pohjas</td><td class="num">28</td><td class="num">18:00</td></tr><tr><td>2017</td><td>Symbioosin Kalakerho</td><td class="num">29</td><td class="num">13:49</td></tr><tr><td>2016</td><td>Saksan Maajoukkue</td><td class="num">30</td><td class="num">15:57</td></tr><tr><td>2015</td><td>Siloneula</td><td class="num">31</td><td class="num">14:46</td></tr><tr><td>2014</td><td>Skes Taimentiimi</td><td class="num">32</td><td class="num">13:32</td></tr><tr><td>2013</td><td>AC Delirium</td><td class="num">30</td><td class="num">14:38</td></tr><tr><td>2012</td><td>AC Delirium</td><td class="num">30</td><td class="num">16:18</td></tr><tr><td>2011</td><td>AC Delirium</td><td class="num">27</td><td class="num">15:24</td></tr><tr><td>2010</td><td>Skes Amatöörit</td><td class="num">28</td><td class="num">14:48</td></tr><tr><td>2009</td><td>Kuningaskalastajat</td><td class="num">24</td><td class="num">15:16</td></tr><tr><td>2008</td><td>Symbioosin Kalakerho 1</td><td class="num">24</td><td class="num">13:25</td></tr><tr><td>2007</td><td>Symbioosin Kalakerho 1</td><td class="num">20</td><td class="num">14:15</td></tr><tr><td>2006</td><td>Symbioosin Kalakerho 1</td><td class="num">21</td><td class="num">19:10</td></tr><tr><td>2005</td><td>Pietarit 1</td><td class="num">21</td><td class="num">13:57</td></tr><tr><td>2004</td><td>Pietarit 1</td><td class="num">19</td><td class="num">–</td></tr><tr><td>2003</td><td>Skes Taimentiimi</td><td class="num">16</td><td class="num">17:14</td></tr><tr><td>2002</td><td>Pietarit 1</td><td class="num">15</td><td class="num">–</td></tr><tr><td>2001</td><td>RKTL:n vapakalastajat</td><td class="num">18</td><td class="num">–</td></tr></tbody></table></div></div>
+<div class="card"><h3>Kotka</h3><div class="table-wrap"><table class="data"><thead><tr><th>Vuosi</th><th>Voittaja</th><th class="num">Lajeja</th></tr></thead><tbody><tr><td>2025</td><td>Löysät Lahnat</td><td class="num">25</td></tr><tr><td>2024</td><td>Team Saka</td><td class="num">23</td></tr><tr><td>2023</td><td>Lesnan Naputtajat</td><td class="num">28</td></tr><tr><td>2022</td><td>Lesnan Naputtajat</td><td class="num">27</td></tr><tr><td>2019</td><td>Team Saka</td><td class="num">26</td></tr><tr><td>2018</td><td>Kalavale</td><td class="num">25</td></tr><tr><td>2016</td><td>Species Fishing Team</td><td class="num">25</td></tr><tr><td>2015</td><td>Kluuvinlahden Kalastajat: Villi Lohi!</td><td class="num">21</td></tr><tr><td>2014</td><td>Kluuvinlahden Kalastajat: Villi Lohi!</td><td class="num">22</td></tr><tr><td>2013</td><td>Kluuvinlahden Kalastajat: Villi Lohi!</td><td class="num">22</td></tr><tr><td>2012</td><td>Team Teisti</td><td class="num">25</td></tr><tr><td>2011</td><td>Team Teisti</td><td class="num">15</td></tr></tbody></table></div><h3 class="mt">Turku</h3><div class="table-wrap"><table class="data"><thead><tr><th>Vuosi</th><th>Voittaja</th><th class="num">Lajeja</th></tr></thead><tbody><tr><td>2017</td><td>Löysät Lahnat</td><td class="num">22</td></tr><tr><td>2016</td><td>LT Barbatula</td><td class="num">18</td></tr><tr><td>2015</td><td>LT Barbatula</td><td class="num">24</td></tr><tr><td>2014</td><td>Skes Taimentiimi</td><td class="num">24</td></tr></tbody></table></div><h3 class="mt">Joensuu</h3><div class="table-wrap"><table class="data"><thead><tr><th>Vuosi</th><th>Voittaja</th><th class="num">Lajeja</th></tr></thead><tbody><tr><td>2015</td><td>Lesnan Naputtajat 1</td><td class="num">18</td></tr><tr><td>2013</td><td>Sillinkutojat</td><td class="num">18</td></tr><tr><td>2012</td><td>Sillinkutojat</td><td class="num">13</td></tr></tbody></table></div></div></div>
+</section>
+  <div class="foot">
+    <p>Lähde: Kalamaraton tulosdata (Google Sheets). Kalamaratonia ei järjestetty vuosina 2020 ja 2021 koronaviruspandemian takia. Saman joukkueen kirjoitusasun vaihtelut (isot/pienet kirjaimet, väliviivat) on yhdistetty.</p>
+  </div>
+</main>
+
+<div id="tooltip" class="tooltip" role="tooltip"></div>
+</div>
+<script>(function(f){window.fetch=function(u,o){if(u==="data/kalamaraton.json")u="https://taimenmiesai.github.io/kalamaraton/data/kalamaraton.json";return f.call(this,u,o);};})(window.fetch);</script>
+<script src="https://taimenmiesai.github.io/kalamaraton/app.js"></script>

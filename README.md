@@ -18,7 +18,19 @@ Paikallisesti: `python3 -m http.server` ja avaa http://localhost:8000.
 
 ## Datan päivitys
 
-1. Vie Google Sheets -taulukko "Kalamaraton tulosdata" tekstimuotoon (samaan muotoon kuin `data/raw/Kalamaraton_tulosdata.txt`, jossa jokainen välilehti alkaa rivillä `## Sheet name: …`).
-2. Aja `python3 scripts/parse.py data/raw/Kalamaraton_tulosdata.txt data/kalamaraton.json`.
+Data tulee Google Sheets -taulukosta "Kalamaraton tulosdata" (julkinen linkki). GitHub Actions -työnkulku
+`.github/workflows/update-data.yml` ajetaan automaattisesti kerran vuodessa 31.5. ja tarvittaessa käsin
+(Actions › Päivitä tulosdata › Run workflow). Se
+
+1. hakee välilehdet CSV:nä (`scripts/fetch_sheet.py`, välilehtien gid:t skriptissä),
+2. muuntaa ne `data/kalamaraton.json`-tiedostoksi (`scripts/parse.py`),
+3. keskeyttää, jos tulosrivejä katoaa (`scripts/check_data.py`), eli taulukon rakenne on muuttunut,
+4. rakentaa Blogger-version `blogger/kalamaraton-blogger.html` (`scripts/build_blogger.py`),
+5. committaa muutokset, jolloin GitHub Pages ja blogisivu päivittyvät.
+
+Blogin staattinen osa (johdannon luvut ja voittajataulukko) on kiinteää HTML:ää: liitä päivitetty
+`blogger/kalamaraton-blogger.html` blogisivulle HTML-näkymässä.
+
+Paikallisesti: `python3 scripts/fetch_sheet.py && python3 scripts/parse.py data/raw/Kalamaraton_tulosdata.txt data/kalamaraton.json`.
 
 Lähde: Kalamaraton tulosdata (Google Sheets).

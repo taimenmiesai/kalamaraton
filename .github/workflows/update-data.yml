@@ -1,0 +1,44 @@
+name: Päivitä tulosdata Google Sheetsistä
+
+# Ajetaan kerran vuodessa toukokuun lopussa (31.5. klo 9 Suomen kesäaikaa) ja tarvittaessa käsin
+# (Actions › Päivitä tulosdata › Run workflow). Push skripteihin ajaa kuivaharjoituksen ilman committia.
+on:
+  schedule:
+    - cron: "0 6 31 5 *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/**"
+      - ".github/workflows/update-data.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hae välilehdet
+        run: python3 scripts/fetch_sheet.py
+      - name: Muunna JSONiksi ja tarkista
+        run: |
+          cp data/kalamaraton.json /tmp/old.json
+          python3 scripts/parse.py data/raw/Kalamaraton_tulosdata.txt data/kalamaraton.json
+          python3 scripts/check_data.py /tmp/old.json data/kalamaraton.json
+      - name: Rakenna Blogger-versio
+        run: python3 scripts/build_blogger.py
+      - name: Näytä muutokset
+        run: git status --short && git diff --stat
+      - name: Tallenna muutokset
+        if: github.event_name != 'push'
+        run: |
+          if git diff --quiet; then echo "Ei muutoksia"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add data blogger
+          git commit -m "Päivitä tulosdata Google Sheetsistä ($(date +%Y-%m-%d))"
+          git push
